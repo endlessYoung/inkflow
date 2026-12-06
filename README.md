@@ -61,8 +61,10 @@ Supported: `flowchart`/`graph` with `TB TD BT LR RL`, node shapes `[ ] ( ) ([ ])
 
 This repository ships a ready-to-install plugin package. It teaches AI coding agents and editors to author flowcharts in the inkflow design language — manifest, skill, and the complete visual-language reference included.
 
+**[Download `inkflow-plugin-0.1.0.zip`](https://github.com/endlessYoung/inkflow/releases/latest)** from Releases, or build it from a checkout:
+
 ```bash
-git archive --format=zip -o inkflow-plugin-0.1.0.zip HEAD -- .qoder-plugin skills design README.md
+git archive --format=zip -o inkflow-plugin-0.1.0.zip HEAD -- .qoder-plugin skills design README.md LICENSE
 ```
 
 Import the ZIP in any plugin-capable editor or agent, then just ask:
@@ -142,8 +144,10 @@ flowchart TB
 
 本仓库即一个可直接安装的插件包：教会 AI 编码助手与编辑器按 inkflow 设计语言出图，内含清单、Skill 与完整的视觉语言规范。
 
+**[下载 `inkflow-plugin-0.1.0.zip`](https://github.com/endlessYoung/inkflow/releases/latest)**（Releases 附件），或从仓库自行打包：
+
 ```bash
-git archive --format=zip -o inkflow-plugin-0.1.0.zip HEAD -- .qoder-plugin skills design README.md
+git archive --format=zip -o inkflow-plugin-0.1.0.zip HEAD -- .qoder-plugin skills design README.md LICENSE
 ```
 
 把 ZIP 导入任何支持插件机制的编辑器或智能体，然后直接说：
