@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>inkflow — Design Study 001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ik-bg);
+    color: var(--ik-ink-1);
+    font: 400 15px/1.65 var(--ik-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.4s var(--ik-ease), color 0.4s var(--ik-ease);
+  }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 64px 40px 96px;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--ik-line);
+  }
+
+  .eyebrow {
+    font: 500 11px/1 var(--ik-mono);
+    letter-spacing: 0.18em;
+    color: var(--ik-ink-3);
+    text-transform: uppercase;
+    margin: 0 0 20px;
+  }
+
+  .masthead h1 {
+    font: 600 46px/1.08 var(--ik-serif);
+    letter-spacing: -0.01em;
+    margin: 0 0 16px;
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 560px;
+    color: var(--ik-ink-2);
+    font-size: 15.5px;
+  }
+
+  .mast-right { flex-shrink: 0; text-align: right; }
+
+  .toggle {
+    display: inline-flex;
+    border: 1px solid var(--ik-line);
+    border-radius: 999px;
+    padding: 3px;
+    background: var(--ik-plate);
+  }
+
+  .toggle button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ik-ink-3);
+    font: 500 10.5px/1 var(--ik-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color var(--ik-tick) var(--ik-ease), background-color var(--ik-tick) var(--ik-ease);
+  }
+
+  .toggle button[aria-pressed='true'] {
+    background: var(--ik-ink-1);
+    color: var(--ik-ink-inverse);
+  }
+
+  .status {
+    font: 500 9.5px/1.6 var(--ik-mono);
+    letter-spacing: 0.12em;
+    color: var(--ik-ink-3);
+    text-transform: uppercase;
+    margin: 12px 0 0;
+  }
+
+  /* ---------- plates ---------- */
+
+  .stage { margin-top: 64px; }
+
+  .figcap {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font: 500 10.5px/1.5 var(--ik-mono);
+    letter-spacing: 0.1em;
+    color: var(--ik-ink-3);
+    text-transform: uppercase;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ik-line);
+    margin-bottom: 20px;
+  }
+
+  .plate {
+    background-color: var(--ik-plate);
+    border: 1px solid var(--ik-line);
+    border-radius: var(--ik-radius-plate);
+    padding: 36px 32px;
+    background-image: radial-gradient(var(--ik-grid-dot) 1px, transparent 1px);
+    background-size: 18px 18px;
+    transition: background-color 0.4s var(--ik-ease), border-color 0.4s var(--ik-ease);
+  }
+
+  .plate svg.chart { display: block; width: 100%; height: auto; }
+
+  .hint {
+    margin: 14px 2px 0;
+    font: 400 12px/1.6 var(--ik-sans);
+    color: var(--ik-ink-3);
+    text-align: right;
+  }
+
+  /* ---------- svg chart primitive ---------- */
+
+  .nk-node rect,
+  .nk-node polygon {
+    fill: var(--ik-node);
+    stroke: var(--ik-line-strong);
+    stroke-width: var(--ik-stroke);
+    transition: fill 0.35s var(--ik-ease), stroke 0.35s var(--ik-ease);
+  }
+
+  .nk-node--solid rect { fill: var(--ik-ink-1); stroke: var(--ik-ink-1); }
+  .nk-node--accent rect { fill: var(--ik-clay); stroke: var(--ik-clay); }
+  .nk-node--olive rect { fill: var(--ik-olive-tint); stroke: var(--ik-olive); }
+  .nk-node--slate rect { fill: var(--ik-slate-tint); stroke: var(--ik-slate); }
+  .nk-node--plum rect { fill: var(--ik-plum-tint); stroke: var(--ik-plum); }
+  .nk-node--ghost rect {
+    fill: transparent;
+    stroke: var(--ik-line-strong);
+    stroke-dasharray: 4 4;
+  }
+
+  .nk-tag {
+    font: 500 9px var(--ik-mono);
+    letter-spacing: 0.12em;
+    fill: var(--ik-ink-3);
+    text-transform: uppercase;
+  }
+
+  .nk-label { font: 500 13.5px var(--ik-sans); fill: var(--ik-ink-1); }
+  .nk-node--solid .nk-label,
+  .nk-node--accent .nk-label { fill: var(--ik-ink-inverse); }
+
+  .nk-pill {
+    font: 500 10.5px var(--ik-mono);
+    letter-spacing: 0.14em;
+    fill: var(--ik-ink-inverse);
+    text-transform: uppercase;
+  }
+
+  .nk-pill--outline { fill: var(--ik-ink-2); }
+
+  .nk-edge {
+    fill: none;
+    stroke: var(--ik-line-strong);
+    stroke-width: var(--ik-stroke);
+    transition: stroke 0.35s var(--ik-ease), opacity var(--ik-tick) var(--ik-ease);
+  }
+
+  .nk-edge.nk-lit { stroke: var(--ik-clay); marker-end: url(#ar-clay); }
+
+  .nk-cap { font: 500 10px var(--ik-mono); letter-spacing: 0.06em; fill: var(--ik-ink-3); }
+  .nk-chip { fill: var(--ik-plate); }
+
+  .nk-cluster rect {
+    fill: transparent;
+    stroke: var(--ik-line);
+    stroke-dasharray: 5 5;
+    transition: stroke 0.35s var(--ik-ease);
+  }
+
+  .nk-cluster-label {
+    font: 500 9.5px var(--ik-mono);
+    letter-spacing: 0.14em;
+    fill: var(--ik-ink-3);
+    text-transform: uppercase;
+  }
+
+  /* ---------- entrance choreography ---------- */
+
+  @keyframes nk-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes nk-draw { to { stroke-dashoffset: 0; } }
+
+  .nk-node {
+    animation: nk-in var(--ik-in-node) var(--ik-ease) both;
+    animation-delay: calc(140ms + var(--i, 0) * var(--ik-stagger));
+  }
+
+  .nk-edge {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: nk-draw var(--ik-in-edge) var(--ik-ease) both;
+    animation-delay: calc(100ms + var(--i, 0) * var(--ik-stagger));
+  }
+
+  /* ---------- hover path highlight ---------- */
+
+  .nk-node,
+  .nk-edge,
+  .nk-capgroup { transition: opacity var(--ik-tick) var(--ik-ease); }
+
+  .chart.is-focus .nk-node:not(.nk-lit),
+  .chart.is-focus .nk-edge:not(.nk-lit),
+  .chart.is-focus .nk-capgroup:not(.nk-lit) { opacity: 0.22; }
+
+  .nk-node { cursor: default; }
+
+  /* ---------- anatomy ---------- */
+
+  .anatomy { margin-top: 96px; }
+
+  .anatomy h2 {
+    font: 600 26px/1.2 var(--ik-serif);
+    letter-spacing: -0.01em;
+    margin: 0 0 28px;
+  }
+
+  .anatomy-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: 20px;
+  }
+
+  .panel {
+    background-color: var(--ik-plate);
+    border: 1px solid var(--ik-line);
+    border-radius: 16px;
+    padding: 24px;
+    transition: background-color 0.4s var(--ik-ease), border-color 0.4s var(--ik-ease);
+  }
+
+  .panel h3 {
+    font: 500 10px var(--ik-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ik-ink-3);
+    margin: 0 0 18px;
+  }
+
+  .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 10px; }
+
+  .chip { display: flex; flex-direction: column; gap: 6px; }
+
+  .sw {
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--ik-line);
+  }
+
+  .chip-name { font: 500 8.5px var(--ik-mono); letter-spacing: 0.1em; color: var(--ik-ink-2); }
+  .chip-hex { font: 400 8.5px var(--ik-mono); color: var(--ik-ink-3); }
+
+  .fineprint {
+    margin: 16px 0 0;
+    font: 400 11px/1.6 var(--ik-sans);
+    color: var(--ik-ink-3);
+  }
+
+  .spec {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--ik-line);
+  }
+
+  .spec:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .role {
+    font: 500 8.5px var(--ik-mono);
+    letter-spacing: 0.12em;
+    color: var(--ik-ink-3);
+    text-transform: uppercase;
+    width: 44px;
+    flex-shrink: 0;
+  }
+
+  .serif-sample { font: 600 20px var(--ik-serif); }
+  .sans-sample { font: 500 13.5px var(--ik-sans); }
+  .mono-sample { font: 400 11px var(--ik-mono); color: var(--ik-ink-2); }
+
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+  .legend figure { margin: 0; }
+  .legend svg { width: 100%; height: auto; display: block; }
+  .legend figcaption {
+    font: 500 8.5px var(--ik-mono);
+    letter-spacing: 0.1em;
+    color: var(--ik-ink-3);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ---------- colophon ---------- */
+
+  .colophon {
+    margin-top: 96px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ik-line);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font: 400 10px/1.7 var(--ik-mono);
+    letter-spacing: 0.08em;
+    color: var(--ik-ink-3);
+  }
+
+  /* ---------- responsive & motion ---------- */
+
+  @media (max-width: 900px) {
+    .anatomy-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .page { padding: 40px 20px 64px; }
+    .masthead { flex-direction: column; gap: 24px; }
+    .mast-right { text-align: left; }
+    .status { text-align: left; }
+    .masthead h1 { font-size: 34px; }
+    .plate { padding: 20px 16px; }
+    .colophon { flex-direction: column; gap: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nk-node,
+    .nk-edge { animation: none !important; }
+    .nk-edge { stroke-dasharray: none; stroke-dashoffset: 0; }
+    * { scroll-behavior: auto !important; }
+  }
+
+  @media print {
+    .nk-node,
+    .nk-edge { animation: none !important; opacity: 1; }
+    .nk-edge { stroke-dasharray: none; stroke-dashoffset: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- shared arrow markers -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ar-ink" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1.2 1 L6.4 4 L1.2 7" fill="none" stroke="var(--ik-line-strong)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ar-clay" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1.2 1 L6.4 4 L1.2 7" fill="none" stroke="var(--ik-clay)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="mast-left">
+      <p class="eyebrow">Inkflow — Design Study 001 · Flowchart Renderer</p>
+      <h1>Flowcharts, set in ink.</h1>
+      <p class="lede">为流程图代码而生的渲染器。暖纸与暖墨两套主题、低饱和语义色、发丝级描边与圆角正交路由 —— 让默认输出就值得排版。</p>
+    </div>
+    <div class="mast-right">
+      <div class="toggle" role="group" aria-label="Theme">
+        <button id="t-paper" aria-pressed="true">Paper</button>
+        <button id="t-night" aria-pressed="false">Night</button>
+      </div>
+      <p class="status">M1 · awaiting review</p>
+    </div>
+  </header>
+
+  <!-- Fig 01 · Agent loop -->
+  <section class="stage">
+    <div class="figcap"><span>Fig. 01 — Agent loop</span><span>TB · semantic accents · loop edge</span></div>
+    <div class="plate">
+      <svg class="chart" id="chart-a" viewBox="0 0 720 560" role="img" aria-labelledby="ta">
+        <title id="ta">Agent loop flowchart</title>
+
+        <path class="nk-edge" data-edge data-a="prompt" data-b="think" style="--i:0" pathLength="1" marker-end="url(#ar-ink)" d="M360 58 V88"/>
+        <path class="nk-edge" data-edge data-a="think" data-b="act" style="--i:1" pathLength="1" marker-end="url(#ar-ink)" d="M360 144 V186"/>
+        <path class="nk-edge" data-edge data-a="act" data-b="observe" style="--i:2" pathLength="1" marker-end="url(#ar-ink)" d="M360 242 V284"/>
+        <path class="nk-edge" data-edge data-a="observe" data-b="done" style="--i:3" pathLength="1" marker-end="url(#ar-ink)" d="M360 340 V366"/>
+        <path class="nk-edge" data-edge data-a="done" data-b="think" style="--i:5" pathLength="1" marker-end="url(#ar-ink)" d="M298 414 C 208 414, 172 382, 172 322 V 196 C 172 138, 208 118, 271 118"/>
+        <path class="nk-edge" data-edge data-a="done" data-b="final" style="--i:5" pathLength="1" marker-end="url(#ar-ink)" d="M360 458 V482"/>
+
+        <g class="nk-capgroup" data-cap-a="think" data-cap-b="act" style="--i:1">
+          <rect class="nk-chip" x="372" y="156" width="42" height="17" rx="4"/>
+          <text class="nk-cap" x="393" y="168" text-anchor="middle">plan</text>
+        </g>
+        <g class="nk-capgroup" data-cap-a="act" data-cap-b="observe" style="--i:2">
+          <rect class="nk-chip" x="372" y="254" width="52" height="17" rx="4"/>
+          <text class="nk-cap" x="398" y="266" text-anchor="middle">result</text>
+        </g>
+        <g class="nk-capgroup" data-cap-a="done" data-cap-b="think" style="--i:5">
+          <rect class="nk-chip" x="185" y="382" width="32" height="17" rx="4"/>
+          <text class="nk-cap" x="201" y="394" text-anchor="middle">no</text>
+        </g>
+        <g class="nk-capgroup" data-cap-a="done" data-cap-b="final" style="--i:5">
+          <rect class="nk-chip" x="372" y="461" width="36" height="17" rx="4"/>
+          <text class="nk-cap" x="390" y="473" text-anchor="middle">yes</text>
+        </g>
+
+        <g class="nk-node nk-node--solid" data-node="prompt" style="--i:0">
+          <rect x="304" y="22" width="112" height="36" rx="18"/>
+          <text class="nk-pill" x="360" y="44.5" text-anchor="middle">PROMPT</text>
+        </g>
+
+        <g class="nk-node" data-node="think" style="--i:1">
+          <rect x="275" y="92" width="170" height="52" rx="10"/>
+          <text class="nk-tag" x="360" y="112" text-anchor="middle">LLM</text>
+          <text class="nk-label" x="360" y="129" text-anchor="middle">Reason</text>
+        </g>
+
+        <g class="nk-node" data-node="act" style="--i:2">
+          <rect x="275" y="190" width="170" height="52" rx="10"/>
+          <text class="nk-tag" x="360" y="210" text-anchor="middle">TOOL</text>
+          <text class="nk-label" x="360" y="227" text-anchor="middle">Call tool</text>
+        </g>
+
+        <g class="nk-node" data-node="observe" style="--i:3">
+          <rect x="275" y="288" width="170" height="52" rx="10"/>
+          <text class="nk-tag" x="360" y="308" text-anchor="middle">ENV</text>
+          <text class="nk-label" x="360" y="325" text-anchor="middle">Observe</text>
+        </g>
+
+        <g class="nk-node" data-node="done" style="--i:4">
+          <polygon points="360,370 422,414 360,458 298,414"/>
+          <text class="nk-label" x="360" y="418.5" text-anchor="middle">Done?</text>
+        </g>
+
+        <g class="nk-node nk-node--accent" data-node="final" style="--i:6">
+          <rect x="287" y="486" width="146" height="36" rx="18"/>
+          <text class="nk-pill" x="360" y="508.5" text-anchor="middle">Final answer</text>
+        </g>
+      </svg>
+    </div>
+    <p class="hint">入场动画随加载播放 · 悬停任意节点查看邻接路径高亮 · 右上角切换 paper / night</p>
+  </section>
+
+  <!-- Fig 02 · Request lifecycle -->
+  <section class="stage">
+    <div class="figcap"><span>Fig. 02 — Request lifecycle</span><span>LR · decision branch</span></div>
+    <div class="plate">
+      <svg class="chart" id="chart-b" viewBox="0 0 880 340" role="img" aria-labelledby="tb">
+        <title id="tb">Request lifecycle flowchart</title>
+
+        <path class="nk-edge" data-edge data-a="request" data-b="validate" style="--i:0" pathLength="1" marker-end="url(#ar-ink)" d="M134 170 H170"/>
+        <path class="nk-edge" data-edge data-a="validate" data-b="allowed" style="--i:1" pathLength="1" marker-end="url(#ar-ink)" d="M318 170 H350"/>
+        <path class="nk-edge" data-edge data-a="allowed" data-b="enrich" style="--i:2" pathLength="1" marker-end="url(#ar-ink)" d="M468 170 C 512 170, 516 110, 554 110"/>
+        <path class="nk-edge" data-edge data-a="enrich" data-b="respond" style="--i:3" pathLength="1" marker-end="url(#ar-ink)" d="M704 110 H738"/>
+        <path class="nk-edge" data-edge data-a="allowed" data-b="reject" style="--i:2" pathLength="1" marker-end="url(#ar-ink)" d="M412 212 C 458 212, 468 250, 554 250"/>
+        <path class="nk-edge" data-edge data-a="reject" data-b="code400" style="--i:3" pathLength="1" marker-end="url(#ar-ink)" d="M704 250 H738"/>
+
+        <g class="nk-capgroup" data-cap-a="allowed" data-cap-b="enrich" style="--i:2">
+          <rect class="nk-chip" x="497" y="131.5" width="32" height="17" rx="4"/>
+          <text class="nk-cap" x="513" y="143.5" text-anchor="middle">yes</text>
+        </g>
+        <g class="nk-capgroup" data-cap-a="allowed" data-cap-b="reject" style="--i:2">
+          <rect class="nk-chip" x="452" y="222.5" width="32" height="17" rx="4"/>
+          <text class="nk-cap" x="468" y="234.5" text-anchor="middle">no</text>
+        </g>
+
+        <g class="nk-node nk-node--solid" data-node="request" style="--i:0">
+          <rect x="24" y="152" width="110" height="36" rx="18"/>
+          <text class="nk-pill" x="79" y="174.5" text-anchor="middle">Request</text>
+        </g>
+
+        <g class="nk-node" data-node="validate" style="--i:1">
+          <rect x="178" y="144" width="140" height="52" rx="10"/>
+          <text class="nk-tag" x="248" y="164" text-anchor="middle">STEP</text>
+          <text class="nk-label" x="248" y="181" text-anchor="middle">Validate</text>
+        </g>
+
+        <g class="nk-node" data-node="allowed" style="--i:2">
+          <polygon points="412,128 468,170 412,212 356,170"/>
+          <text class="nk-label" x="412" y="175" text-anchor="middle">Allowed?</text>
+        </g>
+
+        <g class="nk-node" data-node="enrich" style="--i:3">
+          <rect x="560" y="84" width="144" height="52" rx="10"/>
+          <text class="nk-tag" x="632" y="104" text-anchor="middle">STEP</text>
+          <text class="nk-label" x="632" y="121" text-anchor="middle">Enrich</text>
+        </g>
+
+        <g class="nk-node nk-node--accent" data-node="respond" style="--i:4">
+          <rect x="744" y="92" width="124" height="36" rx="18"/>
+          <text class="nk-pill" x="806" y="114.5" text-anchor="middle">Respond</text>
+        </g>
+
+        <g class="nk-node" data-node="reject" style="--i:3">
+          <rect x="560" y="224" width="144" height="52" rx="10"/>
+          <text class="nk-tag" x="632" y="244" text-anchor="middle">STEP</text>
+          <text class="nk-label" x="632" y="261" text-anchor="middle">Reject</text>
+        </g>
+
+        <g class="nk-node nk-node--ghost" data-node="code400" style="--i:4">
+          <rect x="744" y="232" width="124" height="36" rx="18"/>
+          <text class="nk-pill nk-pill--outline" x="806" y="254.5" text-anchor="middle">400</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Fig 03 · Index pipeline -->
+  <section class="stage">
+    <div class="figcap"><span>Fig. 03 — Index pipeline</span><span>LR · subgraph container</span></div>
+    <div class="plate">
+      <svg class="chart" id="chart-c" viewBox="0 0 760 240" role="img" aria-labelledby="tc">
+        <title id="tc">Index pipeline flowchart</title>
+
+        <g class="nk-cluster" style="--i:0">
+          <text class="nk-cluster-label" x="176" y="44" text-anchor="start">Batch pipeline</text>
+          <rect x="176" y="54" width="424" height="132" rx="14"/>
+        </g>
+
+        <path class="nk-edge" data-edge data-a="ingest" data-b="transform" style="--i:1" pathLength="1" marker-end="url(#ar-ink)" d="M144 120 H186"/>
+        <path class="nk-edge" data-edge data-a="transform" data-b="index" style="--i:2" pathLength="1" marker-end="url(#ar-ink)" d="M340 120 H382"/>
+        <path class="nk-edge" data-edge data-a="index" data-b="ready" style="--i:3" pathLength="1" marker-end="url(#ar-ink)" d="M536 120 H618"/>
+
+        <g class="nk-node" data-node="ingest" style="--i:0">
+          <rect x="20" y="96" width="124" height="48" rx="10"/>
+          <text class="nk-tag" x="82" y="115" text-anchor="middle">SRC</text>
+          <text class="nk-label" x="82" y="132" text-anchor="middle">Ingest</text>
+        </g>
+
+        <g class="nk-node" data-node="transform" style="--i:1">
+          <rect x="196" y="96" width="144" height="48" rx="10"/>
+          <text class="nk-tag" x="268" y="115" text-anchor="middle">MAP</text>
+          <text class="nk-label" x="268" y="132" text-anchor="middle">Transform</text>
+        </g>
+
+        <g class="nk-node nk-node--olive" data-node="index" style="--i:2">
+          <rect x="392" y="96" width="144" height="48" rx="10"/>
+          <text class="nk-tag" x="464" y="115" text-anchor="middle">STORE</text>
+          <text class="nk-label" x="464" y="132" text-anchor="middle">Index</text>
+        </g>
+
+        <g class="nk-node nk-node--solid" data-node="ready" style="--i:3">
+          <rect x="628" y="102" width="120" height="36" rx="18"/>
+          <text class="nk-pill" x="688" y="124.5" text-anchor="middle">Ready</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Anatomy -->
+  <section class="anatomy">
+    <h2>Tokens, type &amp; form</h2>
+    <div class="anatomy-grid">
+
+      <div class="panel">
+        <h3>Palette · paper</h3>
+        <div class="chips">
+          <div class="chip"><span class="sw" style="background:#f2efe7"></span><span class="chip-name">Paper</span><span class="chip-hex">#F2EFE7</span></div>
+          <div class="chip"><span class="sw" style="background:#fbf9f4"></span><span class="chip-name">Plate</span><span class="chip-hex">#FBF9F4</span></div>
+          <div class="chip"><span class="sw" style="background:#23211c"></span><span class="chip-name">Ink</span><span class="chip-hex">#23211C</span></div>
+          <div class="chip"><span class="sw" style="background:#5d594e"></span><span class="chip-name">Ink 2</span><span class="chip-hex">#5D594E</span></div>
+          <div class="chip"><span class="sw" style="background:#c4674a"></span><span class="chip-name">Clay</span><span class="chip-hex">#C4674A</span></div>
+          <div class="chip"><span class="sw" style="background:#6e7d4f"></span><span class="chip-name">Olive</span><span class="chip-hex">#6E7D4F</span></div>
+          <div class="chip"><span class="sw" style="background:#5b7595"></span><span class="chip-name">Slate</span><span class="chip-hex">#5B7595</span></div>
+          <div class="chip"><span class="sw" style="background:#8e6584"></span><span class="chip-name">Plum</span><span class="chip-hex">#8E6584</span></div>
+        </div>
+        <p class="fineprint">Night 主题按对比度统一提亮，完整取值见 tokens.css。</p>
+      </div>
+
+      <div class="panel">
+        <h3>Type</h3>
+        <div class="spec"><span class="role">Serif</span><span class="serif-sample">Flow, set serif.</span></div>
+        <div class="spec"><span class="role">Sans</span><span class="sans-sample">节点标签 Inter 13.5 — 两行式 tag + label</span></div>
+        <div class="spec"><span class="role">Mono</span><span class="mono-sample">edge · cap · 10px · ls .06em</span></div>
+      </div>
+
+      <div class="panel">
+        <h3>Node forms</h3>
+        <div class="legend">
+          <figure>
+            <svg viewBox="0 0 120 44"><g class="nk-node"><rect x="14" y="9" width="92" height="26" rx="10"/></g></svg>
+            <figcaption>Process [ ]</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 44"><g class="nk-node"><rect x="14" y="9" width="92" height="26" rx="16"/></g></svg>
+            <figcaption>State ( )</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 44"><g class="nk-node nk-node--solid"><rect x="14" y="9" width="92" height="26" rx="13"/></g></svg>
+            <figcaption>Terminal ([ ])</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 44"><g class="nk-node"><polygon points="60,7 103,22 60,37 17,22"/></g></svg>
+            <figcaption>Decision { }</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 44"><g class="nk-node nk-node--ghost"><rect x="14" y="9" width="92" height="26" rx="10"/></g></svg>
+            <figcaption>External :::ghost</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 44">
+              <g class="nk-node nk-node--olive"><rect x="14" y="9" width="92" height="26" rx="10"/></g>
+            </svg>
+            <figcaption>Semantic :::olive</figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <span>Inkflow — Spec 001 · M1 design prototype</span>
+    <span>tokens: design/tokens.css · spec: specs/001-renderer/spec.md</span>
+  </footer>
+
+</div>
+
+<script>
+  const root = document.documentElement;
+  const btnPaper = document.getElementById('t-paper');
+  const btnNight = document.getElementById('t-night');
+
+  function setTheme(t) {
+    root.dataset.theme = t;
+    btnPaper.setAttribute('aria-pressed', String(t === 'paper'));
+    btnNight.setAttribute('aria-pressed', String(t === 'night'));
+  }
+  btnPaper.addEventListener('click', () => setTheme('paper'));
+  btnNight.addEventListener('click', () => setTheme('night'));
+
+  document.querySelectorAll('.chart').forEach((chart) => {
+    const nodes = Array.from(chart.querySelectorAll('[data-node]'));
+    const edges = Array.from(chart.querySelectorAll('[data-edge]'));
+    const caps = Array.from(chart.querySelectorAll('.nk-capgroup'));
+    const lit = new Set();
+
+    const litNode = (id) => {
+      const el = chart.querySelector('[data-node="' + id + '"]');
+      if (el) { el.classList.add('nk-lit'); lit.add(el); }
+    };
+
+    const clear = () => {
+      chart.classList.remove('is-focus');
+      lit.forEach((el) => el.classList.remove('nk-lit'));
+      lit.clear();
+    };
+
+    const highlight = (id) => {
+      clear();
+      chart.classList.add('is-focus');
+      litNode(id);
+      edges.forEach((edge) => {
+        if (edge.dataset.a === id || edge.dataset.b === id) {
+          edge.classList.add('nk-lit');
+          lit.add(edge);
+          litNode(edge.dataset.a === id ? edge.dataset.b : edge.dataset.a);
+        }
+      });
+      caps.forEach((cap) => {
+        if (cap.dataset.capA === id || cap.dataset.capB === id) {
+          cap.classList.add('nk-lit');
+          lit.add(cap);
+        }
+      });
+    };
+
+    nodes.forEach((node) => {
+      node.addEventListener('pointerenter', () => highlight(node.dataset.node));
+    });
+    chart.addEventListener('pointerleave', clear);
+  });
+</script>
+</body>
+</html>

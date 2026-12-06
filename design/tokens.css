@@ -1,0 +1,82 @@
+/* ============================================================
+   inkflow · design tokens — canonical source
+   Theme: paper (default) / night
+   Aesthetic: Anthropic editorial × Apple precision
+   ============================================================ */
+
+:root,
+html[data-theme='paper'] {
+  /* ground */
+  --ik-bg: #f2efe7;
+  --ik-plate: #fbf9f4;
+  --ik-node: #fffdf9;
+
+  /* ink scale */
+  --ik-ink-1: #23211c;
+  --ik-ink-2: #5d594e;
+  --ik-ink-3: #8a8578;
+  --ik-ink-inverse: #fbf9f4;
+
+  /* hairlines */
+  --ik-line: rgba(35, 33, 28, 0.18);
+  --ik-line-strong: rgba(35, 33, 28, 0.42);
+  --ik-grid-dot: rgba(35, 33, 28, 0.1);
+
+  /* semantic accents — muted, print-safe */
+  --ik-clay: #c4674a;
+  --ik-olive: #6e7d4f;
+  --ik-slate: #5b7595;
+  --ik-plum: #8e6584;
+
+  /* accent tints for node fills */
+  --ik-clay-tint: rgba(196, 103, 74, 0.1);
+  --ik-olive-tint: rgba(110, 125, 79, 0.1);
+  --ik-slate-tint: rgba(91, 117, 149, 0.1);
+  --ik-plum-tint: rgba(142, 101, 132, 0.1);
+
+  /* type */
+  --ik-serif: 'Source Serif 4', 'Songti SC', Georgia, serif;
+  --ik-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei UI', system-ui, sans-serif;
+  --ik-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+
+  /* geometry */
+  --ik-radius-node: 10px;
+  --ik-radius-plate: 20px;
+  --ik-stroke: 1.25px;
+
+  /* motion */
+  --ik-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ik-tick: 220ms;
+  --ik-in-node: 700ms;
+  --ik-in-edge: 650ms;
+  --ik-stagger: 90ms;
+
+  color-scheme: light;
+}
+
+html[data-theme='night'] {
+  --ik-bg: #121211;
+  --ik-plate: #1a1917;
+  --ik-node: #201f1c;
+
+  --ik-ink-1: #eae7df;
+  --ik-ink-2: #a9a498;
+  --ik-ink-3: #7a7568;
+  --ik-ink-inverse: #1a1917;
+
+  --ik-line: rgba(234, 231, 223, 0.16);
+  --ik-line-strong: rgba(234, 231, 223, 0.38);
+  --ik-grid-dot: rgba(234, 231, 223, 0.08);
+
+  --ik-clay: #d98a6c;
+  --ik-olive: #9daf7e;
+  --ik-slate: #8fa8c8;
+  --ik-plum: #b98cae;
+
+  --ik-clay-tint: rgba(217, 138, 108, 0.12);
+  --ik-olive-tint: rgba(157, 175, 126, 0.12);
+  --ik-slate-tint: rgba(143, 168, 200, 0.12);
+  --ik-plum-tint: rgba(185, 140, 174, 0.12);
+
+  color-scheme: dark;
+}
