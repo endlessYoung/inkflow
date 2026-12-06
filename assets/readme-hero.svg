@@ -18,9 +18,9 @@
     .n rect { fill: var(--paper); stroke: var(--lineS); stroke-width: 1.25; }
     .n--solid rect { fill: var(--ink1); stroke: var(--ink1); }
     .n--accent rect { fill: var(--clay); stroke: var(--clay); }
-    .n--solid text, .n--accent text { fill: var(--paper); }
     .n text { font-family: 'Cascadia Code', 'SF Mono', Consolas, ui-monospace, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; fill: var(--ink1); }
     .n--label text { font-family: 'Segoe UI', 'Helvetica Neue', 'PingFang SC', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0; fill: var(--ink1); }
+    .n.n--solid text, .n.n--accent text { fill: var(--paper); }
     .e { fill: none; stroke: var(--lineS); stroke-width: 1.25; }
   </style>
 
