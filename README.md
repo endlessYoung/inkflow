@@ -10,8 +10,6 @@ restrained semantic color, and choreographed motion.</p>
 
 <p>
 <a href="https://endlessyoung.github.io/inkflow/"><img src="https://img.shields.io/badge/preview-live-c4674a?style=flat-square" alt="Live preview" /></a>
-<a href="#use-as-a-qoder-plugin"><img src="https://img.shields.io/badge/qoder-plugin-23211c?style=flat-square" alt="Qoder plugin" /></a>
-<a href="specs/001-renderer/spec.md"><img src="https://img.shields.io/badge/status-M1%20design%20study-6e7d4f?style=flat-square" alt="Status: M1 design study" /></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5b7595?style=flat-square" alt="License: MIT" /></a>
 </p>
 
@@ -45,7 +43,7 @@ The canonical tokens live in [`design/tokens.css`](design/tokens.css). The full 
 
 ## Input
 
-A Mermaid-compatible flowchart subset (the renderer itself is milestone M4; the examples above are the hand-set targets it must reproduce):
+A Mermaid-compatible flowchart subset:
 
 ```mermaid
 flowchart TB
@@ -59,53 +57,31 @@ flowchart TB
 
 Supported: `flowchart`/`graph` with `TB TD BT LR RL`, node shapes `[ ] ( ) ([ ]) { } (( ))`, edges `--> --- -.-> ==>` with `-->|label|` captions, single-level `subgraph`, `%%` comments, and semantic classes `:::accent :::olive :::slate :::plum :::ghost :::solid`.
 
-## Status
+## Integrate as a plugin
 
-Built spec-first (SDD) — requirements are fixed and testable before any code:
-
-| Milestone | Artifact | State |
-|---|---|---|
-| M0 Spec — 10 requirements with acceptance criteria | [`specs/001-renderer/spec.md`](specs/001-renderer/spec.md) | done |
-| M1 UI design — tokens, themes, high-fidelity prototype | [`design/`](design/) | done |
-| M2 Plan — parser, Sugiyama layout, routing, test strategy | `plan.md` | next |
-| M3 Tasks — verifiable task breakdown | `tasks.md` | planned |
-| M4 Renderer — zero-dependency npm package, TDD + golden tests | `src/` | planned |
-
-## Use as a Qoder plugin
-
-This repo doubles as a **Qoder plugin** (`inkflow` @ v0.1.0): a design-language skill that lets Qoder agents generate flowcharts in inkflow style right now, no renderer required.
+This repository ships a ready-to-install plugin package. It teaches AI coding agents and editors to author flowcharts in the inkflow design language — manifest, skill, and the complete visual-language reference included.
 
 ```bash
-# Package the plugin from the repo root
-git archive --format=zip -o inkflow-plugin-0.1.0.zip HEAD -- .qoder-plugin skills design specs README.md
+git archive --format=zip -o inkflow-plugin-0.1.0.zip HEAD -- .qoder-plugin skills design README.md
 ```
 
-Then in Qoder: **Extensions → Import plugin ZIP**. Once enabled, just ask:
+Import the ZIP in any plugin-capable editor or agent, then just ask:
 
 > 「画个流程图：用户登录 → 身份校验 → 签发令牌 → 返回首页，失败走重试分支」
-
-- Manifest: [`.qoder-plugin/plugin.json`](.qoder-plugin/plugin.json)
-- Skill: [`skills/inkflow-flowcharts/`](skills/inkflow-flowcharts/SKILL.md) with the full [visual-language spec](skills/inkflow-flowcharts/references/visual-language.md)
 
 ## Repository layout
 
 ```text
 inkflow/
-├── .qoder-plugin/        Qoder plugin manifest
-├── skills/               inkflow-flowcharts skill (design-language generator)
-├── design/               M1 study: prototype.html + tokens.css
-├── specs/                SDD specification (M0)
-├── assets/               README artwork (self-contained SVG)
-└── .github/              Pages workflow — deploys the live preview
+├── .qoder-plugin/     plugin manifest
+├── skills/            inkflow-flowcharts skill — design-language generator + spec
+├── design/            interactive design study (prototype.html + tokens.css)
+└── assets/            README artwork (self-contained SVG)
 ```
 
 ## Preview locally
 
 No build step: open [`design/prototype.html`](design/prototype.html) in a browser. Toggle Paper / Night top-right; hover nodes for adjacency highlight. Or visit the [live preview](https://endlessyoung.github.io/inkflow/).
-
-## Contributing
-
-Early stage — design feedback is as welcome as code. Open an issue with a screenshot and what feels off. Please keep the visual principles above intact: the point of inkflow is that it stays restrained.
 
 ## License
 
@@ -148,7 +124,7 @@ Early stage — design feedback is as welcome as code. Open an issue with a scre
 
 ## 输入语法
 
-兼容 Mermaid flowchart 子集（渲染器本体属于 M4 里程碑；上图为它需要逐像素复刻的手工目标稿）：
+兼容 Mermaid flowchart 子集：
 
 ```mermaid
 flowchart TB
@@ -162,53 +138,31 @@ flowchart TB
 
 支持：`flowchart`/`graph` 与 `TB TD BT LR RL` 五方向、节点形状 `[ ] ( ) ([ ]) { } (( ))`、边 `--> --- -.-> ==>` 及 `-->|label|` 标签、单层 `subgraph`、`%%` 注释、语义类 `:::accent :::olive :::slate :::plum :::ghost :::solid`。
 
-## 项目状态
+## 插件接入
 
-规格先行（SDD）：需求在写任何代码之前先固定为可验收条目。
-
-| 里程碑 | 产物 | 状态 |
-|---|---|---|
-| M0 规格 —— 10 条需求，全部带验收标准 | [`specs/001-renderer/spec.md`](specs/001-renderer/spec.md) | 已完成 |
-| M1 UI 设计 —— token、双主题、高保真原型 | [`design/`](design/) | 已完成 |
-| M2 技术方案 —— 解析器、Sugiyama 布局、路由、测试策略 | `plan.md` | 下一步 |
-| M3 任务拆分 —— 可逐项验收的任务清单 | `tasks.md` | 计划中 |
-| M4 渲染器 —— 零依赖 npm 包，TDD + golden 测试 | `src/` | 计划中 |
-
-## 作为 Qoder 插件使用
-
-本仓库同时是一个 **Qoder 插件**（`inkflow` @ v0.1.0）：一个设计语言 Skill，安装后 Qoder 智能体无需渲染器即可按 inkflow 规范出图。
+本仓库即一个可直接安装的插件包：教会 AI 编码助手与编辑器按 inkflow 设计语言出图，内含清单、Skill 与完整的视觉语言规范。
 
 ```bash
-# 在仓库根目录打包插件
-git archive --format=zip -o inkflow-plugin-0.1.0.zip HEAD -- .qoder-plugin skills design specs README.md
+git archive --format=zip -o inkflow-plugin-0.1.0.zip HEAD -- .qoder-plugin skills design README.md
 ```
 
-然后在 Qoder：**扩展（Extensions）→ 导入插件 ZIP**。启用后直接说：
+把 ZIP 导入任何支持插件机制的编辑器或智能体，然后直接说：
 
 > 「画个流程图：用户登录 → 身份校验 → 签发令牌 → 返回首页，失败走重试分支」
-
-- 清单：[`.qoder-plugin/plugin.json`](.qoder-plugin/plugin.json)
-- Skill：[`skills/inkflow-flowcharts/`](skills/inkflow-flowcharts/SKILL.md)，含完整[视觉语言规范](skills/inkflow-flowcharts/references/visual-language.md)
 
 ## 仓库结构
 
 ```text
 inkflow/
-├── .qoder-plugin/        Qoder 插件清单
-├── skills/               inkflow-flowcharts skill（设计语言生成器）
-├── design/               M1 研究：prototype.html + tokens.css
-├── specs/                SDD 规格书（M0）
-├── assets/               README 图像资产（自包含 SVG）
-└── .github/              Pages 工作流 —— 部署在线预览
+├── .qoder-plugin/     插件清单
+├── skills/            inkflow-flowcharts skill —— 设计语言生成器与规范
+├── design/            交互式设计研究（prototype.html + tokens.css）
+└── assets/            README 图像资产（自包含 SVG）
 ```
 
 ## 本地预览
 
 无构建步骤：直接用浏览器打开 [`design/prototype.html`](design/prototype.html)，右上角切换 Paper / Night，悬停节点查看邻接高亮；或访问[在线预览](https://endlessyoung.github.io/inkflow/)。
-
-## 参与贡献
-
-项目处于早期 —— 设计反馈与代码同样欢迎。提 issue 时附带截图并说明哪里不对劲。请保持上述视觉原则不变：inkflow 的意义就在于「克制」。
 
 ## 许可证
 
