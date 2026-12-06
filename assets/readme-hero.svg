@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="inkflow — flowcharts, set in ink">
+  <style>
+    svg {
+      font-family: 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+      --bg: #f2efe7;
+      --ink1: #23211c;
+      --ink3: #8a8578;
+      --ink2: #5d594e;
+      --lineS: rgba(35, 33, 28, 0.42);
+      --dot: rgba(35, 33, 28, 0.1);
+      --clay: #c4674a;
+      --paper: #fbf9f4;
+    }
+    .word { font-family: Georgia, 'Times New Roman', 'Songti SC', serif; font-size: 108px; font-weight: 600; fill: var(--ink1); letter-spacing: -3px; }
+    .eyebrow { font-family: 'Cascadia Code', 'SF Mono', Consolas, ui-monospace, monospace; font-size: 13px; letter-spacing: 0.26em; fill: var(--ink3); }
+    .sub { font-size: 17px; fill: var(--ink2); }
+    .fig { font-family: 'Cascadia Code', 'SF Mono', Consolas, ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; fill: var(--ink3); }
+    .n rect { fill: var(--paper); stroke: var(--lineS); stroke-width: 1.25; }
+    .n--solid rect { fill: var(--ink1); stroke: var(--ink1); }
+    .n--accent rect { fill: var(--clay); stroke: var(--clay); }
+    .n--solid text, .n--accent text { fill: var(--paper); }
+    .n text { font-family: 'Cascadia Code', 'SF Mono', Consolas, ui-monospace, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; fill: var(--ink1); }
+    .n--label text { font-family: 'Segoe UI', 'Helvetica Neue', 'PingFang SC', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0; fill: var(--ink1); }
+    .e { fill: none; stroke: var(--lineS); stroke-width: 1.25; }
+  </style>
+
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="var(--dot)"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1.2 1 L6.4 4 L1.2 7" fill="none" stroke="var(--lineS)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="360" fill="var(--bg)"/>
+  <rect width="1200" height="360" fill="url(#dots)"/>
+
+  <text class="eyebrow" x="120" y="116">FLOWCHART RENDERER · DESIGN STUDY 001</text>
+  <text class="word" x="114" y="238">inkflow</text>
+  <text class="sub" x="122" y="288">Publication-grade SVG flowcharts from plain code.</text>
+  <circle cx="128" cy="318" r="5" fill="#c4674a"/>
+  <circle cx="148" cy="318" r="5" fill="#6e7d4f"/>
+  <circle cx="168" cy="318" r="5" fill="#5b7595"/>
+
+  <g class="n n--solid">
+    <rect x="700" y="162" width="96" height="36" rx="18"/>
+    <text x="748" y="185" text-anchor="middle">CODE</text>
+  </g>
+  <path class="e" d="M796 180 H824" marker-end="url(#arr)"/>
+  <g class="n n--label">
+    <rect x="828" y="154" width="132" height="52" rx="16"/>
+    <text x="894" y="186" text-anchor="middle">Layout</text>
+  </g>
+  <path class="e" d="M960 180 H988" marker-end="url(#arr)"/>
+  <g class="n n--accent">
+    <rect x="992" y="162" width="96" height="36" rx="18"/>
+    <text x="1040" y="185" text-anchor="middle">SVG</text>
+  </g>
+  <text class="fig" x="700" y="252">fig. 00 — input → output</text>
+</svg>

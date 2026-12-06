@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" role="img" aria-label="Agent loop flowchart, night theme">
+  <title>Agent loop flowchart — night</title>
+  <style>
+    svg {
+      font-family: 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+      --plate: #1a1917;
+      --node: #201f1c;
+      --ink1: #eae7df;
+      --ink2: #a9a498;
+      --ink3: #7a7568;
+      --inv: #1a1917;
+      --line: rgba(234, 231, 223, 0.16);
+      --lineS: rgba(234, 231, 223, 0.38);
+      --dot: rgba(234, 231, 223, 0.08);
+      --clay: #d98a6c;
+    }
+    .plate { fill: var(--plate); stroke: var(--line); stroke-width: 1; }
+    .grid { fill: url(#dots); }
+    .nk-node rect, .nk-node polygon { fill: var(--node); stroke: var(--lineS); stroke-width: 1.25; }
+    .nk-node--solid rect { fill: var(--ink1); stroke: var(--ink1); }
+    .nk-node--accent rect { fill: var(--clay); stroke: var(--clay); }
+    .nk-tag { font-family: 'Cascadia Code', 'SF Mono', Consolas, ui-monospace, monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.12em; fill: var(--ink3); }
+    .nk-label { font-size: 13.5px; font-weight: 500; fill: var(--ink1); }
+    .nk-node--solid .nk-label, .nk-node--accent .nk-label { fill: var(--inv); }
+    .nk-pill { font-family: 'Cascadia Code', 'SF Mono', Consolas, ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; fill: var(--inv); }
+    .nk-edge { fill: none; stroke: var(--lineS); stroke-width: 1.25; }
+    .nk-cap { font-family: 'Cascadia Code', 'SF Mono', Consolas, ui-monospace, monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.06em; fill: var(--ink3); }
+    .nk-chip { fill: var(--plate); }
+  </style>
+
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="var(--dot)"/>
+    </pattern>
+    <marker id="ar-ink" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1.2 1 L6.4 4 L1.2 7" fill="none" stroke="var(--lineS)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect class="plate" x="0.5" y="0.5" width="719" height="559" rx="20"/>
+  <rect class="grid" x="1" y="1" width="718" height="558" rx="20"/>
+
+  <path class="nk-edge" d="M360 58 V88" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M360 144 V186" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M360 242 V284" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M360 340 V366" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M298 414 C 208 414, 172 382, 172 322 V 196 C 172 138, 208 118, 271 118" marker-end="url(#ar-ink)"/>
+  <path class="nk-edge" d="M360 458 V482" marker-end="url(#ar-ink)"/>
+
+  <g class="nk-capgroup">
+    <rect class="nk-chip" x="372" y="156" width="42" height="17" rx="4"/>
+    <text class="nk-cap" x="393" y="168" text-anchor="middle">plan</text>
+  </g>
+  <g class="nk-capgroup">
+    <rect class="nk-chip" x="372" y="254" width="52" height="17" rx="4"/>
+    <text class="nk-cap" x="398" y="266" text-anchor="middle">result</text>
+  </g>
+  <g class="nk-capgroup">
+    <rect class="nk-chip" x="185" y="382" width="32" height="17" rx="4"/>
+    <text class="nk-cap" x="201" y="394" text-anchor="middle">no</text>
+  </g>
+  <g class="nk-capgroup">
+    <rect class="nk-chip" x="372" y="461" width="36" height="17" rx="4"/>
+    <text class="nk-cap" x="390" y="473" text-anchor="middle">yes</text>
+  </g>
+
+  <g class="nk-node nk-node--solid">
+    <rect x="304" y="22" width="112" height="36" rx="18"/>
+    <text class="nk-pill" x="360" y="44.5" text-anchor="middle">PROMPT</text>
+  </g>
+
+  <g class="nk-node">
+    <rect x="275" y="92" width="170" height="52" rx="10"/>
+    <text class="nk-tag" x="360" y="112" text-anchor="middle">LLM</text>
+    <text class="nk-label" x="360" y="129" text-anchor="middle">Reason</text>
+  </g>
+
+  <g class="nk-node">
+    <rect x="275" y="190" width="170" height="52" rx="10"/>
+    <text class="nk-tag" x="360" y="210" text-anchor="middle">TOOL</text>
+    <text class="nk-label" x="360" y="227" text-anchor="middle">Call tool</text>
+  </g>
+
+  <g class="nk-node">
+    <rect x="275" y="288" width="170" height="52" rx="10"/>
+    <text class="nk-tag" x="360" y="308" text-anchor="middle">ENV</text>
+    <text class="nk-label" x="360" y="325" text-anchor="middle">Observe</text>
+  </g>
+
+  <g class="nk-node">
+    <polygon points="360,370 422,414 360,458 298,414"/>
+    <text class="nk-label" x="360" y="418.5" text-anchor="middle">Done?</text>
+  </g>
+
+  <g class="nk-node nk-node--accent">
+    <rect x="287" y="486" width="146" height="36" rx="18"/>
+    <text class="nk-pill" x="360" y="508.5" text-anchor="middle">Final answer</text>
+  </g>
+</svg>
