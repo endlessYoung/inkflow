@@ -1,0 +1,8 @@
+{
+  "name": "inkflow",
+  "displayName": "Inkflow Flowcharts",
+  "version": "0.1.0",
+  "description": "用 inkflow 设计语言生成出版级流程图：暖纸/暖墨双主题、克制的语义色、发丝描边与正交圆角路由、入场动画与悬浮路径高亮。",
+  "author": { "name": "endlessYoung" },
+  "keywords": ["qoder-plugin", "flowchart", "diagram", "svg", "design"]
+}
