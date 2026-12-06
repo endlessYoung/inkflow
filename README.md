@@ -2,6 +2,8 @@
 
 A flowchart renderer with publication-grade aesthetics. Feed it flowchart code, get print-ready SVG.
 
+**Live design preview:** https://endlessyoung.github.io/inkflow/
+
 **SDD status: M1 — design prototype, awaiting review.**
 
 | Phase | Artifact |
