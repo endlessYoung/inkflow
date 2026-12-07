@@ -1,17 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="inkflow icon">
   <rect width="1024" height="1024" rx="232" fill="#f2efe7"/>
-  <defs>
-    <marker id="tip" viewBox="0 0 110 110" markerWidth="110" markerHeight="110" markerUnits="userSpaceOnUse" refX="85.25" refY="55" orient="auto">
-      <path d="M16.5 13.75 L88 55 L16.5 96.25" fill="none" stroke="#23211c" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-  <path d="M 512 380 V 604" fill="none" stroke="#23211c" stroke-width="18" stroke-linecap="round" marker-end="url(#tip)"/>
-  <path d="M 512 146
-           C 488 204, 412 246, 412 300
-           C 412 355.2, 456.8 400, 512 400
-           C 567.2 400, 612 355.2, 612 300
-           C 612 246, 536 204, 512 146 Z"
-        fill="#c4674a"/>
-  <path d="M 512 630 L 640 758 L 512 886 L 384 758 Z" fill="#fbf9f4" stroke="#23211c" stroke-width="22" stroke-linejoin="round"/>
-  <circle cx="512" cy="758" r="34" fill="#c4674a"/>
+  <g transform="translate(495 515) rotate(-45)">
+    <path d="M 0 0 C 14 -70 44 -170 78 -250 L 95 -277 C 97 -285 97 -291 94 -298 C 88 -332 79 -380 71 -418 C 68 -430 60 -440 50 -440 L -50 -440 C -60 -440 -68 -430 -71 -418 C -79 -380 -88 -332 -94 -298 C -97 -291 -97 -285 -95 -277 L -78 -250 C -44 -170 -14 -70 0 0 Z" fill="#23211c"/>
+    <path d="M 0 -140 L 0 -4" fill="none" stroke="#c4674a" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="0" cy="-142" r="22" fill="#c4674a"/>
+  </g>
+  <path d="M 495 515 C 605 615 705 690 834 748" fill="none" stroke="#c4674a" stroke-width="26" stroke-linecap="round"/>
+  <path d="M 797 684 L 834 748 L 761 761" fill="none" stroke="#c4674a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
