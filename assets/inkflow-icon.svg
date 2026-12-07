@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="inkflow icon">
   <rect width="1024" height="1024" rx="232" fill="#f2efe7"/>
   <rect x="372" y="120" width="280" height="124" rx="62" fill="#23211c" stroke="#23211c" stroke-width="24"/>
-  <path d="M 512 244 L 512 352" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round"/>
-  <path d="M 550 298 L 512 352 L 474 298" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 512 244 L 512 326" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round"/>
+  <path d="M 550 272 L 512 326 L 474 272" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M 512 352 L 692 532 L 512 712 L 332 532 Z" fill="#c4674a"/>
   <text x="512" y="575" text-anchor="middle" font-family="Verdana, sans-serif" font-size="190" font-weight="700" fill="#f2efe7">?</text>
-  <path d="M 434 634 L 268 800" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round"/>
-  <path d="M 327 790 L 268 800 L 278 741" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 590 634 L 756 800" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round"/>
-  <path d="M 697 790 L 756 800 L 746 741" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 416 652 L 302 766" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round"/>
+  <path d="M 361 756 L 302 766 L 312 707" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 608 652 L 722 766" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round"/>
+  <path d="M 663 756 L 722 766 L 712 707" fill="none" stroke="#23211c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="154" y="800" width="236" height="112" rx="56" fill="#fbf9f4" stroke="#23211c" stroke-width="24"/>
   <rect x="634" y="800" width="236" height="112" rx="56" fill="#fbf9f4" stroke="#23211c" stroke-width="24"/>
 </svg>
