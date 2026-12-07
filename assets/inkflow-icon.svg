@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="inkflow icon">
+  <rect width="1024" height="1024" rx="232" fill="#f2efe7"/>
+  <rect x="10" y="10" width="1004" height="1004" rx="224" fill="none" stroke="rgba(35,33,28,0.18)" stroke-width="2"/>
+  <defs>
+    <marker id="tip" viewBox="0 0 110 110" markerWidth="110" markerHeight="110" markerUnits="userSpaceOnUse" refX="85.25" refY="55" orient="auto">
+      <path d="M16.5 13.75 L88 55 L16.5 96.25" fill="none" stroke="rgba(35,33,28,0.55)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="224" y="232" width="368" height="160" rx="80" fill="#23211c"/>
+  <path d="M408 392 V480 A68 68 0 0 1 476 548 H648 A68 68 0 0 1 716 616 V630" fill="none" stroke="rgba(35,33,28,0.55)" stroke-width="18" stroke-linecap="round" marker-end="url(#tip)"/>
+  <circle cx="716" cy="720" r="80" fill="#c4674a"/>
+</svg>
