@@ -59,12 +59,18 @@ Supported: `flowchart`/`graph` with `TB TD BT LR RL`, node shapes `[ ] ( ) ([ ])
 
 ## Integrate as a plugin
 
-This repository ships a ready-to-install plugin package. It teaches AI coding agents and editors to author flowcharts in the inkflow design language — manifest, skill, and the complete visual-language reference included.
+This repository ships a ready-to-install plugin package: a three-skill toolkit that teaches AI coding agents and editors to work in the inkflow design language.
 
-**[Download `inkflow-plugin-0.1.0.zip`](https://github.com/endlessYoung/inkflow/releases/latest)** from Releases, or build it from a checkout:
+| Skill | What it does |
+|---|---|
+| `inkflow-flowcharts` | Author publication-grade flowcharts from a Mermaid subset or a plain description — self-contained HTML, paper/night themes, choreographed motion |
+| `inkflow-restyle` | Redraw existing diagrams (Mermaid, drawio/XML, screenshots, outlines) in the inkflow language — semantics preserved, old visuals discarded |
+| `inkflow-theme` | Derive brand themes from your palette — full paper/night token sets with contrast validation and a preview page |
+
+**[Download `inkflow-plugin-0.2.0.zip`](https://github.com/endlessYoung/inkflow/releases/latest)** from Releases, or build it from a checkout:
 
 ```bash
-git archive --format=zip -o inkflow-plugin-0.1.0.zip HEAD -- .qoder-plugin skills design README.md LICENSE
+git archive --format=zip -o inkflow-plugin-0.2.0.zip HEAD -- .qoder-plugin skills design README.md LICENSE
 ```
 
 Import the ZIP in any plugin-capable editor or agent, then just ask:
@@ -76,7 +82,7 @@ Import the ZIP in any plugin-capable editor or agent, then just ask:
 ```text
 inkflow/
 ├── .qoder-plugin/     plugin manifest
-├── skills/            inkflow-flowcharts skill — design-language generator + spec
+├── skills/            three skills — flowcharts / restyle / theme + shared visual-language spec
 ├── design/            interactive design study (prototype.html + tokens.css)
 └── assets/            README artwork (self-contained SVG)
 ```
@@ -142,12 +148,18 @@ flowchart TB
 
 ## 插件接入
 
-本仓库即一个可直接安装的插件包：教会 AI 编码助手与编辑器按 inkflow 设计语言出图，内含清单、Skill 与完整的视觉语言规范。
+本仓库即一个可直接安装的三技能插件包：教会 AI 编码助手与编辑器按 inkflow 设计语言出图。
 
-**[下载 `inkflow-plugin-0.1.0.zip`](https://github.com/endlessYoung/inkflow/releases/latest)**（Releases 附件），或从仓库自行打包：
+| 技能 | 能力 |
+|---|---|
+| `inkflow-flowcharts` | 从 Mermaid 子集或文字描述生成出版级流程图 —— 自包含 HTML、paper/night 双主题、编排动效 |
+| `inkflow-restyle` | 把已有图表（Mermaid、drawio/XML、截图、大纲）重绘为 inkflow 风格 —— 语义零增删，旧视觉全部弃用 |
+| `inkflow-theme` | 从品牌色推导整套主题 —— 亮/暗双版 token、对比度校验、预览页 |
+
+**[下载 `inkflow-plugin-0.2.0.zip`](https://github.com/endlessYoung/inkflow/releases/latest)**（Releases 附件），或从仓库自行打包：
 
 ```bash
-git archive --format=zip -o inkflow-plugin-0.1.0.zip HEAD -- .qoder-plugin skills design README.md LICENSE
+git archive --format=zip -o inkflow-plugin-0.2.0.zip HEAD -- .qoder-plugin skills design README.md LICENSE
 ```
 
 把 ZIP 导入任何支持插件机制的编辑器或智能体，然后直接说：
@@ -159,7 +171,7 @@ git archive --format=zip -o inkflow-plugin-0.1.0.zip HEAD -- .qoder-plugin skill
 ```text
 inkflow/
 ├── .qoder-plugin/     插件清单
-├── skills/            inkflow-flowcharts skill —— 设计语言生成器与规范
+├── skills/            三个技能 —— flowcharts / restyle / theme + 共享视觉规范
 ├── design/            交互式设计研究（prototype.html + tokens.css）
 └── assets/            README 图像资产（自包含 SVG）
 ```
